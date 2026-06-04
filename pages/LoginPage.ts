@@ -27,6 +27,6 @@ export class LoginPage {
   }
 
   async verifyErrorMessage(message: string) {
-    await expect(this.errorMessage).toContainText(message);
+    await expect(this.errorMessage).toHaveText(message);
   }
 }

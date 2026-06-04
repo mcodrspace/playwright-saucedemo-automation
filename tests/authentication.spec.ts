@@ -16,7 +16,7 @@ test.describe('Authentication', () => {
   
     await expect(page).toHaveURL(/inventory/);
     await expect(page.locator('[data-test="title"]'))
-      .toContainText('Products');
+      .toHaveText('Products');
   });
 
   test('should display an error for a locked user', async () => {
@@ -32,7 +32,7 @@ test.describe('Authentication', () => {
 
   test('should display an error for an invalid username', async () => {
     await loginPage.login(
-      'random_user',
+      "random_user",
       'secret_sauce'
     );
   
@@ -52,7 +52,7 @@ test.describe('Authentication', () => {
     );
   });
 
-  test('should require a username', async ({ page }) => {
+  test('should require a username', async () => {
     await loginPage.login(
       '',
       'secret_sauce'
@@ -63,7 +63,7 @@ test.describe('Authentication', () => {
     );
   });
 
-  test('should require a password', async ({ page }) => {
+  test('should require a password', async () => {
     await loginPage.login(
       'standard_user',
       ''
